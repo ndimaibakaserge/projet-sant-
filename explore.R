@@ -1,0 +1,10 @@
+library(tidyverse)
+d <- read_csv("data/sante_raw.csv", col_types=cols(.default="c"))
+glimpse(d)
+print(colSums(is.na(d)))
+cat("dups full:", sum(duplicated(d)), " dup id:", sum(duplicated(d$patient_id)), "\n")
+for (v in c("region","district","facility_name","gender","diagnosis","medication_available","consultation_type","insurance_status")) {cat("\n==",v,"\n"); print(d |> count(.data[[v]], sort=TRUE), n=60)}
+print(summary(as.numeric(d$patient_age))); print(summary(as.numeric(d$treatment_cost)))
+print(head(sort(unique(d$consultation_date)),15)); print(tail(sort(unique(d$consultation_date)),15))
+print(d$consultation_date[!grepl("^\d{4}-\d{2}-\d{2}$", d$consultation_date)] |> head(20))
+print(d$patient_age[is.na(suppressWarnings(as.numeric(d$patient_age)))] |> unique())
